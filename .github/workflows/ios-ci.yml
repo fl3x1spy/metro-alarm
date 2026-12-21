@@ -57,6 +57,7 @@ jobs:
       - name: Build MetroAlarmIOS for Simulator (unsigned)
         working-directory: iosApp
         run: |
+          set -o pipefail
           xcodebuild \
             -project MetroAlarmIOS.xcodeproj \
             -scheme MetroAlarmIOS \
@@ -65,7 +66,22 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            build
+            build 2>&1 | tee xcodebuild.log
+          STATUS=${PIPESTATUS[0]}
+          if [ "$STATUS" -ne 0 ]; then
+            grep -E "(error:|fatal error:|BUILD FAILED)" xcodebuild.log | head -n 40 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit "$STATUS"
+          fi
+
+      - name: Upload xcodebuild log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: iosApp/xcodebuild.log
+          retention-days: 7
 
       - name: Upload MetroShared.xcframework artifact
         uses: actions/upload-artifact@v4
