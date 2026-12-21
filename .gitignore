@@ -1,0 +1,24 @@
+# Gradle & Android
+.gradle/
+.kotlin/
+build/
+app/build/
+shared/build/
+local.properties
+*.iml
+.idea/
+*.keystore
+*.jks
+
+# iOS & Xcode
+iosApp/Frameworks/
+iosApp/*.xcodeproj/
+iosApp/*.xcworkspace/
+iosApp/DerivedData/
+iosApp/build/
+*.ipa
+*.dSYM.zip
+
+# OS & Temp
+.DS_Store
+Thumbs.db

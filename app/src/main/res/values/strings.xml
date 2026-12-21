@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">НеПроспи</string>
+
+    <!-- Каналы уведомлений -->
+    <string name="notification_channel_tracking">Отслеживание поездки</string>
+    <string name="notification_channel_pre_alert">Раннее предупреждение</string>
+    <string name="notification_channel_alarm">Будильник выхода</string>
+
+    <!-- Вкладки навигации -->
+    <string name="tab_map">Карта</string>
+    <string name="tab_route">Маршрут</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- Склонения -->
+    <plurals name="stops_count">
+        <item quantity="one">%d остановка</item>
+        <item quantity="few">%d остановки</item>
+        <item quantity="many">%d остановок</item>
+        <item quantity="other">%d остановок</item>
+    </plurals>
+    <plurals name="stops_short">
+        <item quantity="one">%d ост.</item>
+        <item quantity="few">%d ост.</item>
+        <item quantity="many">%d ост.</item>
+        <item quantity="other">%d ост.</item>
+    </plurals>
+    <plurals name="transfers_count">
+        <item quantity="one">%d пересадка</item>
+        <item quantity="few">%d пересадки</item>
+        <item quantity="many">%d пересадок</item>
+        <item quantity="other">%d пересадок</item>
+    </plurals>
+
+    <!-- Уведомления и будильник -->
+    <string name="notif_action_word_transfer">пересадка</string>
+    <string name="notif_action_word_exit">выход</string>
+    <string name="notif_pre_alert_title">Скоро %1$s: %2$s</string>
+    <string name="notif_pre_alert_next_station">Следующая станция — %1$s</string>
+    <string name="notif_pre_alert_stops_left">Осталось: %1$s</string>
+    <string name="notif_alarm_title">Пора выходить: %1$s</string>
+    <string name="notif_alarm_transfer_subtitle">Пересадка на линию %1$s (%2$s)</string>
+    <string name="notif_alarm_final_subtitle">Конечная станция вашего маршрута</string>
+    <string name="notif_alarm_action_exit">Выхожу</string>
+    <string name="notif_alarm_action_snooze">Отложить 15 с</string>
+    <string name="notif_test_station">Тестовая станция</string>
+    <string name="tts_exit_transfer">Прибываем на станцию %1$s. Пора выходить на пересадку.</string>
+    <string name="tts_exit_final">Прибываем на станцию %1$s. Пора выходить.</string>
+
+    <string name="notif_tracking_title_active">%1$s • до выхода %2$s</string>
+    <string name="notif_tracking_title_idle">Поездка в метро активна</string>
+    <string name="notif_tracking_title_snooze">Отложен до выхода: %1$s</string>
+    <string name="notif_tracking_text_snooze">Повторный будильник через ~%1$d с • цель: %2$s</string>
+    <string name="notif_tracking_text_active">%1$s • цель: %2$s (~%3$d мин)</string>
+    <string name="notif_tracking_text_transfer">Перейдите на «%1$s» (Линия %2$s)</string>
+    <string name="notif_tracking_text_waiting">Отслеживание маршрута</string>
+    <string name="notif_tracking_action_step">+1 станция</string>
+    <string name="notif_tracking_action_stop">Стоп</string>
+    <string name="notif_tracking_action_confirm_stop">Точно стоп?</string>
+    <string name="notif_tracking_action_confirm_transfer">Я пересел</string>
+
+    <!-- Полноэкранный будильник -->
+    <string name="alarm_header_transfer">ПОРА НА ПЕРЕСАДКУ</string>
+    <string name="alarm_header_exit">ПОРА ВЫХОДИТЬ</string>
+    <string name="alarm_default_station">Ваша станция</string>
+    <string name="alarm_transfer_line">Переход на Линию %1$s — %2$s</string>
+    <string name="alarm_transfer_station">Целевая станция: %1$s</string>
+    <string name="alarm_transfer_car_hint">Совет по вагону: %1$s</string>
+    <string name="alarm_transfer_walk">~%1$d мин пешком</string>
+    <string name="alarm_final_route">%1$s → %2$s</string>
+    <string name="alarm_final_point">Конечная точка маршрута</string>
+    <string name="alarm_button_transfer">Выхожу на пересадку</string>
+    <string name="alarm_button_exit">Я проснулся / Выхожу</string>
+    <string name="alarm_swipe_hint_transfer">Свайп вправо → на пересадку</string>
+    <string name="alarm_swipe_hint_exit">Свайп вправо → выхожу</string>
+    <string name="alarm_button_snooze">Отложить на 15 сек</string>
+    <string name="alarm_button_snooze_subtitle">Повторно зазвенит через 15 сек (поезд ещё едет)</string>
+    <string name="alarm_open_route">Открыть маршрут</string>
+
+    <!-- Общие действия -->
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_ok">ОК</string>
+    <string name="action_undo">Отменить</string>
+    <string name="action_copy">Копировать</string>
+    <string name="action_share">Поделиться</string>
+    <string name="action_save_file">Сохранить в файл</string>
+    <string name="action_open_file">Открыть файл</string>
+    <string name="action_paste_clipboard">Вставить из буфера</string>
+    <string name="action_done">Готово</string>
+    <string name="action_open_map">Открыть схему</string>
+    <string name="action_open_favorites">К избранному</string>
+    <string name="action_reverse_route">Обратный маршрут</string>
+
+    <!-- Загрузка и завершение поездки -->
+    <string name="loading_metro_pack">Загрузка схемы метро…</string>
+    <string name="loading_tracking">Инициализация отслеживания…</string>
+    <string name="ride_stop_button">Остановить поездку</string>
+    <string name="ride_completed_title">Вы прибыли!</string>
+    <string name="ride_completed_subtitle">Будильник отключён. Станция назначения: %1$s</string>
+    <string name="ride_banner_active">Едем: %1$s • до выхода %2$s</string>
+    <string name="ride_banner_return">Вернуться</string>
+    <string name="ride_stop_dialog_title">Завершить отслеживание поездки?</string>
+    <string name="ride_stop_dialog_text">Будильник на станции выхода не сработает.</string>
+    <string name="ride_stop_dialog_confirm">Завершить</string>
+    <string name="ride_back_dialog_title">Поездка ещё активна</string>
+    <string name="ride_back_dialog_text">Приложение можно свернуть — отслеживание и будильник продолжат работу в фоне.</string>
+    <string name="ride_back_dialog_minimize">Свернуть</string>
+    <string name="ride_back_dialog_stop">Остановить</string>
+
+    <!-- Настройки и карта -->
+    <string name="settings_title">Города и настройки</string>
+    <string name="map_canvas_semantics">Интерактивная схема метро. Для доступного выбора станций используйте кнопки Откуда и Куда внизу экрана.</string>
+    <string name="route_origin_label">Откуда (посадка)</string>
+    <string name="route_destination_label">Куда (выход)</string>
+    <string name="route_empty_same">Выберите разные станции отправления и назначения</string>
+    <string name="route_empty_closed">Маршрут недоступен из-за закрытых на ремонт станций</string>
+    <string name="station_picker_empty">Станции не найдены</string>
+    <string name="station_picker_reset">Сбросить фильтр</string>
+    <string name="station_picker_closed_hint">Закрыта на ремонт — выбор недоступен</string>
+</resources>
