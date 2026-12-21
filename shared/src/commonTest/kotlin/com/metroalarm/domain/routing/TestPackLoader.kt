@@ -1,3 +1,3 @@
 package com.metroalarm.domain.routing
 
-expect fun loadSpbPackJson(): String
+fun loadSpbPackJson(): String = SPB_PACK_JSON

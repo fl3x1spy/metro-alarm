@@ -27,12 +27,41 @@ kotlin {
         }
     }
 
+    val generateSpbPackTestFixture = tasks.register("generateSpbPackTestFixture") {
+        val packFile = rootProject.layout.projectDirectory.file("app/src/main/assets/packs/spb_metro_pack.json")
+        val outDir = layout.buildDirectory.dir("generated/spbPackTestFixture/kotlin")
+        inputs.file(packFile)
+        outputs.dir(outDir)
+        doLast {
+            val raw = packFile.asFile.readText(Charsets.UTF_8)
+            val escaped = raw
+                .replace("$", "\${'$'}")
+                .replace("\"\"\"", "\${\"\\\"\\\"\\\"\"}")
+            val target = outDir.get().file("com/metroalarm/domain/routing/SpbPackTestFixture.kt").asFile
+            target.parentFile.mkdirs()
+            target.writeText(
+                buildString {
+                    appendLine("package com.metroalarm.domain.routing")
+                    appendLine()
+                    appendLine("internal const val SPB_PACK_JSON: String = \"\"\"")
+                    append(escaped)
+                    appendLine()
+                    appendLine("\"\"\"")
+                },
+                Charsets.UTF_8
+            )
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.serialization.json)
         }
-        commonTest.dependencies {
-            implementation(kotlin("test"))
+        commonTest {
+            kotlin.srcDir(generateSpbPackTestFixture.map { it.outputs.files.singleFile })
+            dependencies {
+                implementation(kotlin("test"))
+            }
         }
     }
 }
